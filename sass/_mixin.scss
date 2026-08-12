@@ -1,0 +1,108 @@
+// _mixin.scss
+@charset "utf-8";
+
+// メディアクエリのミックスイン
+@mixin mq($breakpoint) {
+    @if $breakpoint == sp {
+        @media (max-width: 768px) { @content; }
+    }
+}
+
+// セクションタイトルの下線スタイル
+@mixin section-title-underline($color: #66bb6a, $width: 80px, $height: 4px) {
+    position: relative;
+    display: inline-block;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -10px;
+        transform: translateX(-50%);
+        width: $width;
+        height: $height;
+        background-color: $color;
+        border-radius: 2px;
+    }
+}
+
+// 左寄せタイトルの下線スタイル
+@mixin left-aligned-title-underline($color: #66bb6a, $width: 80px, $height: 4px) {
+    position: relative;
+    display: inline-block;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: $width;
+        height: $height;
+        background-color: $color;
+        border-radius: 2px;
+    }
+}
+
+// ボタンの基本スタイル
+@mixin button-style($bg-color, $text-color: #000, $padding-y: 12px, $padding-x: 25px, $font-size: 1.6rem,$border-radius: 30px, $shadow: 0 3px 10px rgba(0, 0, 0, 0.15)) {
+    display: inline-block;
+    padding: $padding-y $padding-x;
+    background-color: $bg-color;
+    color: $text-color;
+    text-decoration: none;
+    border: 3px solid #000;
+    border-radius: $border-radius;
+    font-size: $font-size;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: $shadow;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+// リストマーカーのスタイル
+@mixin list-marker($color: #2e7d32) {
+    list-style: none;
+    padding: 0;
+
+    li {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+        padding-left: 20px;
+        position: relative;
+
+        &::before {
+            content: '•';
+            color: $color;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+    }
+}
+
+// flexboxで中央寄せ
+@mixin flex-center($direction: row) {
+    display: flex;
+    flex-direction: $direction;
+    justify-content: center;
+    align-items: center; 
+}
+// Box Shadow Mixins
+@mixin shadow-light {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@mixin shadow-medium {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+@mixin shadow-heavy {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+@mixin shadow-button {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
